@@ -63,3 +63,14 @@ for (const width of [320, 768, 1280]) {
     await page.screenshot({ path: `/tmp/neo-fi-${width}.png`, fullPage: true });
   });
 }
+
+test('production bundle loads without runtime exceptions or duplicate CDN scripts', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  await expect(page).toHaveTitle('NeoFi | INR conversion demo');
+  await page.getByLabel('Amount in INR').fill('150757.99');
+  await expect(page.getByLabel('Estimated ETH')).toHaveValue('1');
+  await expect(page.locator('script[src*="cdn.jsdelivr.net"]')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
