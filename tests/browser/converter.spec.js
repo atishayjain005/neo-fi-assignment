@@ -49,3 +49,17 @@ test('mobile navigation opens by keyboard and Escape restores focus', async ({ p
   await page.setViewportSize({ width: 1280, height: 800 });
   await expect(toggle).toHaveCount(0);
 });
+
+for (const width of [320, 768, 1280]) {
+  test(`converter remains usable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.getByLabel('Amount in INR').fill('9007199254740991');
+    await expect(page.getByLabel('Estimated ETH')).not.toHaveValue('');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.locator('#dropdown-basic').click();
+    await page.getByText('Bitcoin', { exact: true }).click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.screenshot({ path: `/tmp/neo-fi-${width}.png`, fullPage: true });
+  });
+}

@@ -31,7 +31,7 @@ const Form = ({ cryptoCur }) => {
           css={styles.categoryIcon}
         />
       </div>
-      <div css={styles.currentVal} className="pt-4">
+      <div css={styles.currentVal} className="pt-5">
         <p>Demo price per {category.code}</p>
         <div className="header-amt">
           <img src={Rupee} alt="INR" />
