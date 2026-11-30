@@ -1,11 +1,13 @@
 /** @jsxImportSource @emotion/react */
-import React, { useState, useRef } from "react";
+import { useState } from "react";
 import PropTypes from "prop-types";
 import { Button, Dropdown } from "react-bootstrap";
 
 import Select from "../../assets/select.png";
 import Rupee from "../../assets/Rupee.png";
 import Ethereum from "../../assets/Ethereum.png";
+
+import { convertInr } from "../../conversion";
 
 import * as styles from "./Form.styles";
 
@@ -16,27 +18,9 @@ const Form = ({ cryptoCur }) => {
     name: "Ethereum",
     code: "ETH",
   });
-  const [totalAmt, setTotalAmt] = useState(0.0);
-  const inputRef = useRef(0);
+  const [amount, setAmount] = useState("");
+  const totalAmt = convertInr(amount, category.code);
 
-  const handleCurrency = (category, amount) => {
-    switch (category) {
-      case "ETH":
-        return setTotalAmt(amount / 150757.99);
-      case "BTC":
-        return setTotalAmt(amount * 2330685.5);
-      case "MATIC":
-        return setTotalAmt(amount * 79.58);
-      case "BNB":
-        return setTotalAmt(amount * 27381.63);
-      case "XRP":
-        return setTotalAmt(amount * 37.93);
-      case "SOL":
-        return setTotalAmt(amount * 1809.36);
-      default:
-        return setTotalAmt(amount * 150757.99);
-    }
-  };
 
   return (
     <div css={styles.form} className="p-sm-5 p-3">
@@ -77,7 +61,6 @@ const Form = ({ cryptoCur }) => {
                     name: crypto.name,
                     code: crypto.code,
                   });
-                  handleCurrency(category.code, inputRef.current.value);
                 }}
               >
                 <div>
@@ -98,7 +81,8 @@ const Form = ({ cryptoCur }) => {
           <input
             type="number"
             placeholder="0.00"
-            onChange={(e) => handleCurrency(category.code, e.target.value)}
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
           />
           <p className="m-0">INR</p>
         </div>
@@ -108,7 +92,6 @@ const Form = ({ cryptoCur }) => {
         <p>Est no. of {category.code} you get</p>
         <input
           css={styles.output}
-          ref={inputRef}
           type="text"
           placeholder="0.00"
           value={totalAmt}

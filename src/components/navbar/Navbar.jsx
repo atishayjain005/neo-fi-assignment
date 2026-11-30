@@ -21,7 +21,7 @@ const NavigationBar = () => {
   }, []);
 
   return dimensions < 800 ? (
-    <div css={styles.wrapper} variant="dark">
+    <div css={styles.wrapper}>
       <Container>
         <div css={styles.innerWrapper}>
           <img className="p-2" src={logo} alt="NeoFi logo" />
