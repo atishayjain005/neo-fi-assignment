@@ -5,5 +5,9 @@ export const DEMO_RATES = Object.freeze({
 });
 
 export function convertInr(amount, code) {
-  return Number(amount) / DEMO_RATES[code];
+  const value = Number(amount);
+  const rate = DEMO_RATES[code];
+  if (!Number.isFinite(value) || value < 0 || value > Number.MAX_SAFE_INTEGER ||
+      typeof rate !== 'number') return null;
+  return value / rate;
 }
