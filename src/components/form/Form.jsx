@@ -23,7 +23,7 @@ const Form = ({ cryptoCur }) => {
 
 
   return (
-    <div css={styles.form} className="p-sm-5 p-3">
+    <main id="converter" aria-label="INR to crypto demo converter" css={styles.form} className="p-sm-5 p-3">
       <div className="half-circle">
         <img
           alt=""
@@ -114,7 +114,7 @@ const Form = ({ cryptoCur }) => {
         Buy (demo only)
       </Button>
       <p id="demo-note">Conversion demo only. Purchases and wallet connections are unavailable.</p>
-    </div>
+    </main>
   );
 };
 

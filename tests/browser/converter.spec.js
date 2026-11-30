@@ -29,3 +29,23 @@ test('invalid amounts recover and demo pricing is explicit', async ({ page }) =>
   await expect(page.getByText('Demo price per ETH')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Buy (demo only)' })).toBeDisabled();
 });
+
+test('mobile navigation opens by keyboard and Escape restores focus', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  const toggle = page.getByRole('button', { name: 'Toggle navigation' });
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Trade', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Trade', exact: true }).click();
+  await expect(page.getByLabel('Amount in INR')).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(toggle).toHaveCount(0);
+});
