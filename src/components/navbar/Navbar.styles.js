@@ -23,6 +23,8 @@ export const activeNav = css`
 `;
 
 export const navMob = css`
+  background: transparent;
+  border: 0;
   color: #dcdcec;
   border-bottom: solid 1px rgba(98, 126, 234, 0.1);
   &:hover {

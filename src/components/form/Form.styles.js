@@ -10,11 +10,12 @@ export const form = css`
   border-radius: 30px;
   margin: auto;
   margin-top: 100px;
-  aspect-ratio: 1/1;
+  width: min(500px, calc(100% - 32px));
+  margin-bottom: 32px;
   ${"" /* width: 500px; */}
   max-width: 500px;
   ${"" /* max-height: 567px; */}
-  font-size: 14px;
+  font-size: 16px;
 
   position: relative;
 
@@ -83,6 +84,7 @@ export const dropdownBtn = css`
 `;
 
 export const input = css`
+  gap: 12px;
   width: 100%;
   height: 60px;
   border-radius: 6px;
@@ -90,6 +92,7 @@ export const input = css`
   background: transparent;
   outline: none;
   color: #6f6f7e;
+  &:focus-within { border-color: #a1b4ff; box-shadow: 0 0 0 2px #a1b4ff; }
   padding: 15px 25px;
 
   display: flex;
@@ -98,6 +101,7 @@ export const input = css`
   input {
     background: transparent;
     width: 100%;
+    min-width: 0;
     border: none;
     outline: none;
     font-size: 22px;
@@ -149,6 +153,8 @@ export const categoryIcon = css`
 `;
 
 export const currentVal = css`
+  flex-wrap: wrap;
+  gap: 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -163,7 +169,8 @@ export const currentVal = css`
     font-size: 24px !important;
     color: #627eea;
     margin: 0;
-    overflow-x: hidden;
+    overflow-wrap: anywhere;
+    min-width: 0;
 
     display: flex;
     align-items: center;
@@ -182,9 +189,10 @@ export const output = css`
   font-weight: 600;
   background: #1c1731;
   width: 100%;
+  min-width: 0;
   height: 60px;
   border-radius: 6px;
-  padding: 15px 25px;
+  padding: 15px 16px;
   color: #dcdcec;
 `;
 

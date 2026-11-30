@@ -1,11 +1,13 @@
 /** @jsxImportSource @emotion/react */
-import React, { useState, useRef } from "react";
+import { useState } from "react";
 import PropTypes from "prop-types";
 import { Button, Dropdown } from "react-bootstrap";
 
 import Select from "../../assets/select.png";
 import Rupee from "../../assets/Rupee.png";
 import Ethereum from "../../assets/Ethereum.png";
+
+import { convertInr, DEMO_RATES } from "../../conversion";
 
 import * as styles from "./Form.styles";
 
@@ -16,41 +18,24 @@ const Form = ({ cryptoCur }) => {
     name: "Ethereum",
     code: "ETH",
   });
-  const [totalAmt, setTotalAmt] = useState(0.0);
-  const inputRef = useRef(0);
+  const [amount, setAmount] = useState("");
+  const totalAmt = convertInr(amount, category.code);
 
-  const handleCurrency = (category, amount) => {
-    switch (category) {
-      case "ETH":
-        return setTotalAmt(amount / 150757.99);
-      case "BTC":
-        return setTotalAmt(amount * 2330685.5);
-      case "MATIC":
-        return setTotalAmt(amount * 79.58);
-      case "BNB":
-        return setTotalAmt(amount * 27381.63);
-      case "XRP":
-        return setTotalAmt(amount * 37.93);
-      case "SOL":
-        return setTotalAmt(amount * 1809.36);
-      default:
-        return setTotalAmt(amount * 150757.99);
-    }
-  };
 
   return (
-    <div css={styles.form} className="p-sm-5 p-3">
+    <main id="converter" aria-label="INR to crypto demo converter" css={styles.form} className="p-sm-5 p-3">
       <div className="half-circle">
         <img
+          alt=""
           src={category.icon ? category.icon : Ethereum}
           css={styles.categoryIcon}
         />
       </div>
-      <div css={styles.currentVal} className="pt-4">
-        <p>Current value</p>
+      <div css={styles.currentVal} className="pt-5">
+        <p>Demo price per {category.code}</p>
         <div className="header-amt">
-          <img src={Rupee} />
-          <span>&nbsp;{totalAmt}</span>
+          <img src={Rupee} alt="INR" />
+          <span>&nbsp;{DEMO_RATES[category.code].toLocaleString("en-IN")}</span>
         </div>
       </div>
       <Dropdown>
@@ -60,7 +45,7 @@ const Form = ({ cryptoCur }) => {
           className="px-4"
         >
           <div>
-            <img src={category.icon} />
+            <img src={category.icon} alt="" />
             <span>{category.name}</span>
           </div>
         </Dropdown.Toggle>
@@ -77,15 +62,14 @@ const Form = ({ cryptoCur }) => {
                     name: crypto.name,
                     code: crypto.code,
                   });
-                  handleCurrency(category.code, inputRef.current.value);
                 }}
               >
                 <div>
-                  <img className="currency" src={crypto.icon} />
+                  <img className="currency" src={crypto.icon} alt="" />
                   <span>{crypto.name}</span>
                 </div>
                 {isActive == i && (
-                  <img className="crypto-select" src={Select} />
+                  <img className="crypto-select" src={Select} alt="Selected" />
                 )}
               </Dropdown.Item>
             );
@@ -93,33 +77,44 @@ const Form = ({ cryptoCur }) => {
         </Dropdown.Menu>
       </Dropdown>
       <div>
-        <p>Amount you want to invest</p>
+        <label htmlFor="inr-amount">Amount in INR</label>
         <div css={styles.input}>
           <input
+            id="inr-amount"
             type="number"
+            min="0"
+            step="any"
+            max={Number.MAX_SAFE_INTEGER}
+            aria-invalid={totalAmt === null}
+            aria-describedby="amount-help"
             placeholder="0.00"
-            onChange={(e) => handleCurrency(category.code, e.target.value)}
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
           />
           <p className="m-0">INR</p>
         </div>
       </div>
 
+      <p id="amount-help" role={totalAmt === null ? "alert" : undefined}>
+        {totalAmt === null ? "Enter a non-negative amount no greater than 9,007,199,254,740,991 INR." : "Fixed demo rates from the original assignment. Not live market prices; fees are not included."}
+      </p>
       <div>
-        <p>Est no. of {category.code} you get</p>
+        <label htmlFor="token-estimate">Estimated {category.code}</label>
         <input
           css={styles.output}
-          ref={inputRef}
+          id="token-estimate"
           type="text"
           placeholder="0.00"
-          value={totalAmt}
-          disabled
+          value={totalAmt ?? ""}
+          aria-live="polite"
           readOnly
         />
       </div>
-      <Button className="mt-4" css={styles.button}>
-        Buy
+      <Button className="mt-4" css={styles.button} disabled aria-describedby="demo-note">
+        Buy (demo only)
       </Button>
-    </div>
+      <p id="demo-note">Conversion demo only. Purchases and wallet connections are unavailable.</p>
+    </main>
   );
 };
 
