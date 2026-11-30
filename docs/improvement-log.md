@@ -1,5 +1,9 @@
 # Improvement record — 2026-11-30 IST
 
+## December 1 follow-up: restore the existing preview
+
+Repository: neo-fi-assignment. Problem: the November 30 Netlify initialization log confirms Node 16.20.2 rejects @playwright/test 1.56.1 (requires >=18). Proposed improvement: repository-owned Netlify configuration selecting Node 22 and Yarn 1.22.22, with explicit build command and dist output. Reason: align hosting with the already validated CI runtime. Expected impact: unblock the existing free deploy preview. Complexity: small. Risk: low; no application or infrastructure architecture change. Recommendation: implement and verify the served preview. Deployment requirement: existing Netlify integration only. Project #24 tracks the fix separately from the remaining toolchain migration. No approval request, deadline, or auto-approval. Deployment outcome is recorded in the PR and Project after the push; configuration alone is not proof of publication.
+
 Repository: `atishayjain005/neo-fi-assignment`, inactive since May 2023. Reviewed recent commits, source, README, dependency lock, existing hosting URL, and empty issue/PR history. Motif-Frontend-Assignment was also inspected but contains only a README. Original design and fixed prices retained.
 
 Dedicated project: https://github.com/users/atishayjain005/projects/24

@@ -35,6 +35,8 @@ Existing Netlify site: https://strong-dodol-30854e.netlify.app/
 
 Build command: `yarn build`; publish directory: `dist`. Use only the existing free hosting setup. A successful local build or PR does not prove deployment. After a preview or production deployment, verify the served converter, token switching, validation, keyboard menu, and 320px layout. This branch has not been merged into production.
 
+`netlify.toml` pins Node 22 and Yarn 1.22.22 to match CI. The previous hosting default selected Node 16.20.2, which failed dependency installation because Playwright requires Node 18 or newer. Keep the repository runtime configuration aligned with CI when updating tooling.
+
 Compatible dependency updates reduced the November 30, 2026 Yarn audit from 97 findings (including two critical) to 13 (two high, eight moderate, three low). Remaining findings concern the legacy Vite/esbuild development toolchain. Keep development/preview servers on loopback; a supported toolchain migration remains release work. Do not use force updates without checking compatibility.
 
 See [the improvement record](docs/improvement-log.md) for ideas, status, risk, and release follow-up.
